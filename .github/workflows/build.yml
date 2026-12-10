@@ -1,8 +1,9 @@
 # Builds the apps on Windows, macOS and Linux.
 # - Run it by hand (Actions tab -> Build apps -> Run workflow) to get the
 #   files as downloadable artifacts.
-# - Push a tag like v1.0.1 and the files are attached to that release
-#   (the release is created if it doesn't exist yet).
+# - Or type a tag (e.g. v1.0.0) when you run it, or push a tag: the release
+#   is created if it doesn't exist yet (notes from docs/release-notes/<tag>.md)
+#   and the files are attached to it.
 name: Build apps
 
 on:
@@ -30,6 +31,7 @@ jobs:
           - os: ubuntu-latest
             target: linux
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 
@@ -58,22 +60,50 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
+      # Mac zips built on Linux (not signed): used only if the Mac job fails
+      - name: Build fallback Mac zips
+        if: matrix.target == 'linux'
+        run: node scripts/build.js mac --out fallback
+
+      - uses: actions/upload-artifact@v4
+        if: matrix.target == 'linux'
+        with:
+          name: mac-fallback
+          path: fallback/I-Was-Right-Button-*
+          if-no-files-found: error
+          compression-level: 0
+
   release:
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
+    # run even if one system failed, so the others still get released
+    if: ${{ !cancelled() && (startsWith(github.ref, 'refs/tags/v') || inputs.tag != '') }}
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
       TAG: ${{ inputs.tag || github.ref_name }}
     steps:
+      - uses: actions/checkout@v5
+
       - uses: actions/download-artifact@v4
         with:
-          path: out
-          merge-multiple: true
+          path: art
 
-      - name: Attach the files to the release
+      - name: Gather the files
+        run: |
+          mkdir out
+          cp art/win/* art/linux/* out/ 2>/dev/null || true
+          if ls art/mac/*.zip >/dev/null 2>&1; then cp art/mac/* out/
+          else echo "::warning::Mac build failed: using the unsigned Mac zips built on Linux"; cp art/mac-fallback/* out/
+          fi
+
+      # notes come from docs/release-notes/<tag>.md when there is one
+      - name: Create the release and attach the files
         run: |
           ls -la out
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes
-          gh release upload "$TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            notes="docs/release-notes/$TAG.md"
+            if [ -f "$notes" ]; then set -- --notes-file "$notes"; else set -- --generate-notes; fi
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "I Was Right Button ${TAG#v}" "$@"
+          fi
+          gh release upload "$TAG" out/* --clobber
