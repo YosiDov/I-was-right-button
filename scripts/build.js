@@ -99,6 +99,7 @@ fs.copyFileSync(clip, clipFile);
 const SKIP = [
   /^\/dist($|\/)/, /^\/scripts($|\/)/, /^\/media($|\/)/, /^\/docs($|\/)/,
   /^\/node_modules($|\/)/, /^\/\.git/, /^\/\.github($|\/)/, /\.(zip|gif|md)$/,
+  /^\/package-lock\.json$/, // (packager's own defaults don't apply to an ignore function)
 ];
 
 const common = {
