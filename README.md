@@ -114,7 +114,7 @@ Cinnamon and most others have turned on already.
 | **Click the button** | A hand pops up from behind it holding a phone and plays the video. |
 | **Click the phone** | Stops the video early. |
 | **Drag the button** | Moves it anywhere on your screen. It remembers where you put it. |
-| **Right-click the button** | The menu: choose a different video, size (small / medium / large), always on top, start at login, desktop shortcut, move back to the corner, quit. |
+| **Right-click the button** | The menu: get the original clip, choose a different video, size (small / medium / large), always on top, start at login, desktop shortcut, move back to the corner, quit. |
 | **Tray / menu bar icon** | Click it to bring the button back; right-click for the same menu. |
 
 Its eyes follow your mouse, it blinks, and it looks very pleased with itself
@@ -128,6 +128,7 @@ effect, I recommend the original "I was right" clip** from Nickelodeon's
 official TikTok:
 
 **▶ [The "I was right" clip on TikTok](https://www.tiktok.com/@nickelodeon/video/7453511690265644334)**
+(also in the app: right-click the button → **Get the original "I was right" clip…**)
 
 1. Save the video to your computer (TikTok's **Share** menu has a
    download/save option when it's available).

@@ -1,7 +1,7 @@
 // I Was Right Button — desktop shell.
 // A transparent, frameless, always-on-top window that holds the cartoon button.
 // Transparent parts of the window let clicks fall through to the desktop.
-const { app, BrowserWindow, ipcMain, screen, Menu, Tray, dialog, shell, nativeImage, session } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, Menu, Tray, dialog, shell, nativeImage } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
@@ -254,11 +254,18 @@ function startsWithSystem() {
 }
 
 /* ---------------------------------------------------------------- menu */
+// the original clip, on Nickelodeon's official TikTok: users save it and drag it in
+const ORIGINAL_CLIP_URL = 'https://www.tiktok.com/@nickelodeon/video/7453511690265644334';
+
 function buildMenu() {
   const clip = clipInfo();
   const items = [
     { label: 'Press the button!', click: () => send('play') },
     { type: 'separator' },
+    {
+      label: 'Get the original "I was right" clip…',
+      click: () => shell.openExternal(ORIGINAL_CLIP_URL),
+    },
     {
       label: 'Choose a different video…',
       click: async () => { const c = await chooseClip(); if (c) send('clip', c); },
@@ -382,13 +389,14 @@ if (!app.requestSingleInstanceLock()) {
 } else {
   app.on('second-instance', bringBack);
 
+  // Nothing to spell-check, and turning it off as soon as a session exists
+  // stops Chromium downloading dictionaries: the app never goes online.
+  app.on('session-created', (ses) => ses.setSpellCheckerEnabled(false));
+
   app.whenReady().then(() => {
     if (IS_WIN) app.setAppUserModelId('com.iwasright.button');
     if (IS_MAC && app.dock) app.dock.hide(); // a desktop widget, not a Dock app
     Menu.setApplicationMenu(null); // no hidden reload/zoom/devtools shortcuts
-    // nothing to spell-check, and this stops Chromium downloading dictionaries:
-    // the app never goes online
-    session.defaultSession.setSpellCheckerEnabled(false);
     loadSettings();
 
     // First run of the packaged Windows app: drop a shortcut on the Desktop.

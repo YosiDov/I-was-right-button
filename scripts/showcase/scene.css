@@ -15,7 +15,7 @@ html.bare .blob, html.bare #chat { display: none; }
 
 /* a little group chat for the story */
 #chat {
-  position: absolute; left: 50px; top: 130px; width: 370px;
+  position: absolute; left: 40px; top: 110px; width: 380px;
   background: #fff; border-radius: 22px; overflow: hidden;
   box-shadow: 0 18px 50px rgba(20, 10, 60, .35);
   font: 21px/1.3 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #1d1a2b;
@@ -27,7 +27,7 @@ html.bare .blob, html.bare #chat { display: none; }
 #chat header i {
   width: 34px; height: 34px; border-radius: 50%;
   background: linear-gradient(135deg, #ff8a1f, #ff4b5c);
-  display: grid; place-items: center; color: #fff; font-style: normal;
+  display: grid; place-items: center; color: #fff; font-style: normal; font-size: 14px;
 }
 #chat .msgs { padding: 16px 16px 20px; display: flex; flex-direction: column; gap: 10px; min-height: 250px; }
 .msg {

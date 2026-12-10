@@ -53,10 +53,10 @@ async function openScene(page, { clip, chat = false }) {
     [[60, 520, 220], [-60, 40, 160], [330, -70, 260], [880, 30, 120]].forEach(([x, y, s]) =>
       add(`<div class="blob" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px"></div>`));
     if (chat) {
-      add(`<div id="chat"><header><i>A</i>Alex</header><div class="msgs">
-        <div class="msg them"><small>Alex</small>ok so the store WAS closed on Sunday</div>
-        <div class="msg them">fine. you were right.</div>
-        <div class="msg me">hold on</div></div></div>`);
+      add(`<div id="chat"><header><i>Q3</i>Q3 Business Review · Chat</header><div class="msgs">
+        <div class="msg them"><small>Dana (VP Sales)</small>Q3 numbers are in. Enterprise deals closed 32% above forecast.</div>
+        <div class="msg them"><small>Dana (VP Sales)</small>ok... your forecast was right.</div>
+        <div class="msg me">one sec</div></div></div>`);
     }
     const cursor = add(`<svg id="cursor" viewBox="0 0 24 24"><path d="M3 2 L3 20 L7.8 15.6 L11.2 23 L14.6 21.5 L11.2 14.3 L17.6 14 Z"
       fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>`);
@@ -113,10 +113,10 @@ async function makeGif(browser, clips) {
   const say = (i) => page.evaluate((i) => document.querySelectorAll('.msg')[i].classList.add('in'), i);
   await sleep(400);
   await say(0);
-  await page.mouse.move(300, 560, { steps: 12 });
-  await sleep(700);
+  await page.mouse.move(300, 590, { steps: 12 });
+  await sleep(1500);
   await say(1);
-  await sleep(1100);
+  await sleep(1300);
   await say(2);
   await sleep(300);
   await page.mouse.move(DOME.x, DOME.y, { steps: 28 });
