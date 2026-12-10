@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+
+# your own videos: keep them out of the repo
+personal/
+media/*
+!media/clip.mp4

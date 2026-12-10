@@ -1,0 +1,43 @@
+{
+  "name": "i-was-right-button",
+  "productName": "I Was Right Button",
+  "version": "1.0.0",
+  "description": "A cartoon button that lives on your desktop. Press it and a gloved hand pops up from behind it with a phone playing \"I was right\".",
+  "author": "YosiDov",
+  "license": "MIT",
+  "homepage": "https://github.com/YosiDov/I-was-right-button#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YosiDov/I-was-right-button.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YosiDov/I-was-right-button/issues"
+  },
+  "keywords": [
+    "desktop",
+    "widget",
+    "button",
+    "meme",
+    "i-was-right",
+    "electron",
+    "funny",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "node scripts/build.js",
+    "build:win": "node scripts/build.js win",
+    "build:mac": "node scripts/build.js mac",
+    "build:linux": "node scripts/build.js linux"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.6.2",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^2.1.8",
+    "resedit": "3.1.1"
+  }
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data: blob:; media-src 'self' file: blob: data:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file: data:; script-src 'self' file:">
+<title>I Was Right Button</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+
+  <!-- ============ THE HAND + PHONE RIG (starts hidden behind the button) ============ -->
+  <div id="rigWrap">
+  <div id="rig" aria-hidden="true">
+    <!-- back layer: thumb (sits behind the phone) -->
+    <svg class="rig-layer" viewBox="0 0 460 1500" width="460" height="1500">
+      <g class="ink">
+        <path d="M282,322 C300,320 318,300 322,276 C326,252 316,236 302,236 C288,236 282,252 280,270 C278,288 270,304 270,316 Z"/>
+      </g>
+      <g class="glove-fill">
+        <path d="M282,322 C300,320 318,300 322,276 C326,252 316,236 302,236 C288,236 282,252 280,270 C278,288 270,304 270,316 Z"/>
+      </g>
+      <path class="glove-shade" d="M300,312 C312,300 318,288 318,276" />
+    </svg>
+
+    <!-- phone body (landscape) -->
+    <svg class="rig-layer phone-land" viewBox="0 0 460 280" width="460" height="280">
+      <rect class="phone-btn" x="292" y="1" width="46" height="18" rx="6"/>
+      <rect class="phone-btn" x="350" y="1" width="24" height="18" rx="6"/>
+      <rect class="phone-body" x="10" y="10" width="440" height="252" rx="40"/>
+      <rect class="phone-rim" x="19" y="19" width="422" height="234" rx="32"/>
+      <circle class="phone-cam" cx="25" cy="136" r="5.5"/>
+      <circle cx="23.5" cy="134.5" r="1.6" fill="#8d88b8"/>
+      <rect x="38" y="28" width="384" height="216" rx="12" fill="#0c0b16"/>
+    </svg>
+
+    <!-- phone body (portrait, used for vertical videos) -->
+    <svg class="rig-layer phone-port" viewBox="0 -200 460 480" width="460" height="480" style="top:-200px">
+      <rect class="phone-btn" x="344" y="-110" width="20" height="44" rx="6"/>
+      <rect class="phone-btn" x="344" y="-52" width="20" height="26" rx="6"/>
+      <rect class="phone-body" x="104" y="-178" width="252" height="440" rx="40"/>
+      <rect class="phone-rim" x="113" y="-169" width="234" height="422" rx="32"/>
+      <circle class="phone-cam" cx="230" cy="-164" r="5"/>
+      <rect x="122" y="-150" width="216" height="384" rx="12" fill="#0c0b16"/>
+    </svg>
+
+    <!-- the actual screen: video lives here -->
+    <div id="screen" class="">
+      <video id="clip" playsinline preload="auto"></video>
+      <div id="screen-msg"></div>
+      <div id="progress"><div id="bar"></div></div>
+      <div id="flash"></div>
+      <div id="glass"></div>
+    </div>
+
+    <!-- front layer: sleeve, cuff, palm and the fingers curled over the phone -->
+    <svg class="rig-layer" viewBox="0 0 460 1500" width="460" height="1500">
+      <defs>
+        <pattern id="stripes" patternUnits="userSpaceOnUse" width="40" height="46" patternTransform="rotate(-10)">
+          <rect width="40" height="46" fill="#7a4cf0"/>
+          <rect y="0" width="40" height="23" fill="#ff8a1f"/>
+        </pattern>
+
+      </defs>
+
+      <!-- sleeve: runs straight down, behind the button -->
+      <path fill="url(#stripes)" d="M174,350 C174,430 176,484 178,532 C180,580 182,660 184,780 L190,1500 L330,1500 L300,780 C298,660 296,580 294,532 C292,484 290,430 288,350 Z"/>
+      <path fill="rgba(20,10,40,.22)" d="M262,350 C262,430 266,484 268,532 C270,580 272,660 274,780 L290,1500 L330,1500 L300,780 C298,660 296,580 294,532 C292,484 290,430 288,350 Z"/>
+      <path class="ink-line" d="M174,350 C174,430 176,484 178,532 C180,580 182,660 184,780 L190,1500 L330,1500 L300,780 C298,660 296,580 294,532 C292,484 290,430 288,350 Z"/>
+
+      <!-- outline pass (drawn fat, fills drawn on top = merged cartoon silhouette) -->
+      <g class="ink">
+        <rect x="162" y="258" width="136" height="92" rx="34"/>
+        <rect x="167" y="242" width="33" height="70" rx="16.5"/>
+        <rect x="199" y="234" width="33" height="78" rx="16.5"/>
+        <rect x="231" y="236" width="33" height="76" rx="16.5"/>
+        <rect x="263" y="246" width="30" height="66" rx="15"/>
+      </g>
+      <g class="glove-fill">
+        <rect x="162" y="258" width="136" height="92" rx="34"/>
+        <rect x="167" y="242" width="33" height="70" rx="16.5"/>
+        <rect x="199" y="234" width="33" height="78" rx="16.5"/>
+        <rect x="231" y="236" width="33" height="76" rx="16.5"/>
+        <rect x="263" y="246" width="30" height="66" rx="15"/>
+      </g>
+      <!-- finger shading + separations -->
+      <g class="glove-shade">
+        <path d="M192,250 C196,262 196,276 192,288"/>
+        <path d="M224,242 C228,256 228,272 224,286"/>
+        <path d="M256,244 C260,258 260,274 256,288"/>
+        <path d="M286,254 C289,266 289,278 286,288"/>
+      </g>
+      <g class="ink-detail">
+        <path d="M199.5,262 L199.5,300"/>
+        <path d="M231.5,256 L231.5,300"/>
+        <path d="M263.5,262 L263.5,300"/>
+        <!-- the classic three cartoon-glove stitches -->
+        <path d="M206,314 L208,334"/>
+        <path d="M230,314 L230,336"/>
+        <path d="M254,314 L252,334"/>
+      </g>
+
+      <!-- puffy cuff -->
+      <g class="ink">
+        <path d="M150,352 C150,336 166,334 180,336 C214,340 246,340 280,336 C294,334 310,336 310,352 C310,370 294,372 280,370 C246,366 214,366 180,370 C166,372 150,370 150,352 Z"/>
+      </g>
+      <g class="glove-fill">
+        <path d="M150,352 C150,336 166,334 180,336 C214,340 246,340 280,336 C294,334 310,336 310,352 C310,370 294,372 280,370 C246,366 214,366 180,370 C166,372 150,370 150,352 Z"/>
+      </g>
+      <path class="glove-shade" d="M164,362 C200,358 260,358 298,362"/>
+    </svg>
+  </div>
+  </div>
+
+  <!-- ============ THE BUTTON ============ -->
+  <div id="button">
+    <svg viewBox="0 0 300 220" width="300" height="220">
+      <defs>
+        <clipPath id="domeClip">
+          <path d="M58,140 C58,30 242,30 242,140 A92,20 0 0 1 58,140 Z"/>
+        </clipPath>
+        <clipPath id="eyeClipL"><ellipse cx="122" cy="96" rx="17" ry="19"/></clipPath>
+        <clipPath id="eyeClipR"><ellipse cx="178" cy="96" rx="17" ry="19"/></clipPath>
+      </defs>
+
+      <ellipse class="shadow" cx="150" cy="200" rx="136" ry="14"/>
+
+      <g class="hit" id="hitArea">
+        <!-- base -->
+        <path class="base-side" d="M22,146 L22,176 A128,30 0 0 0 278,176 L278,146 Z"/>
+        <path d="M30,160 L30,178 A120,26 0 0 0 64,196" class="base-shine"/>
+        <ellipse class="base-top" cx="150" cy="146" rx="128" ry="30"/>
+        <circle class="rivet" cx="40" cy="178" r="4.5"/>
+        <circle class="rivet" cx="260" cy="178" r="4.5"/>
+        <ellipse class="socket" cx="150" cy="140" rx="100" ry="22"/>
+
+        <!-- dome (this is what squishes) -->
+        <g id="dome">
+          <path class="dome" d="M58,140 C58,30 242,30 242,140 A92,20 0 0 1 58,140 Z"/>
+          <g clip-path="url(#domeClip)">
+            <path class="dome-shade" d="M200,40 C262,70 256,150 214,162 L260,170 L260,30 Z"/>
+            <path class="dome-shade" d="M50,128 C110,150 190,150 250,128 L250,170 L50,170 Z"/>
+          </g>
+          <path class="dome-ink" d="M58,140 C58,30 242,30 242,140 A92,20 0 0 1 58,140 Z"/>
+          <g clip-path="url(#domeClip)">
+            <ellipse class="gloss" cx="104" cy="76" rx="20" ry="10" transform="rotate(-36 104 76)"/>
+            <circle class="gloss" cx="128" cy="58" r="4.5"/>
+          </g>
+
+          <!-- face -->
+          <g id="face">
+            <ellipse class="blush" cx="98" cy="118" rx="11" ry="6"/>
+            <ellipse class="blush" cx="202" cy="118" rx="11" ry="6"/>
+
+            <g id="eyes">
+              <g class="eye" id="eyeL">
+                <ellipse class="eye-white" cx="122" cy="96" rx="17" ry="19"/>
+                <g clip-path="url(#eyeClipL)">
+                  <g class="pupil"><circle cx="122" cy="98" r="8.5"/><circle class="glint" cx="125" cy="94" r="2.6"/></g>
+                  <rect class="lid" x="100" y="74" width="44" height="44"/>
+                </g>
+                <ellipse class="eye-ink" cx="122" cy="96" rx="17" ry="19"/>
+              </g>
+              <g class="eye" id="eyeR">
+                <ellipse class="eye-white" cx="178" cy="96" rx="17" ry="19"/>
+                <g clip-path="url(#eyeClipR)">
+                  <g class="pupil"><circle cx="178" cy="98" r="8.5"/><circle class="glint" cx="181" cy="94" r="2.6"/></g>
+                  <rect class="lid" x="156" y="74" width="44" height="44"/>
+                </g>
+                <ellipse class="eye-ink" cx="178" cy="96" rx="17" ry="19"/>
+              </g>
+            </g>
+            <!-- squeezed eyes for the press -->
+            <g id="squint">
+              <path d="M110,88 L128,97 L110,106"/>
+              <path d="M190,88 L172,97 L190,106"/>
+            </g>
+
+            <path class="brow" id="browL" d="M106,70 Q120,62 134,68"/>
+            <path class="brow" id="browR" d="M166,68 Q180,62 194,70"/>
+
+            <path class="mouth" id="mouth" d="M132,120 Q150,134 168,120"/>
+            <g id="mouthOpen">
+              <path class="mouth-open" d="M128,116 Q150,150 172,116 Q150,122 128,116 Z"/>
+              <path class="tongue" d="M140,130 Q150,124 160,130 Q156,140 150,140 Q144,140 140,130 Z"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div id="fx"></div>
+  <input type="file" id="picker" accept="video/*" hidden>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

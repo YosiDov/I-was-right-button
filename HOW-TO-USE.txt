@@ -1,0 +1,38 @@
+I WAS RIGHT BUTTON
+==================
+
+START IT
+  Installer:  run I-Was-Right-Button-Setup.exe. It adds a Start Menu and a
+              Desktop shortcut, and puts the button on your screen.
+  Portable:   unzip the folder anywhere and double-click
+              "I Was Right Button.exe".
+
+  The button appears in the bottom-right corner of your screen.
+
+  Windows may show a blue "Windows protected your PC" box because the app
+  isn't signed with a paid certificate. Click "More info", then "Run anyway".
+
+USE IT
+  Left-click the button   -> a hand pops up from behind the button holding a
+                             phone and plays the "I was right" video
+  Click the phone         -> stop the video early
+  Drag the button         -> move it anywhere on the screen
+  Right-click the button  -> menu: choose a different video, size, always on
+                             top, start with Windows, desktop shortcut, quit
+  Tray icon (near clock)  -> click it to bring the button back,
+                             right-click it for the same menu
+
+  To play a different video, drag a video file onto the button, or use
+  "Choose a different video..." in the menu. The same menu switches back to
+  the built-in one.
+
+REMOVE IT
+  Installer:  Settings > Apps > Installed apps > I Was Right Button >
+              Uninstall.
+  Portable:   right-click the button, choose Quit, then delete the folder
+              and the Desktop shortcut.
+  Settings are kept in %APPDATA%\I Was Right Button (delete it too if you
+  like).
+
+MORE
+  https://github.com/YosiDov/I-was-right-button
