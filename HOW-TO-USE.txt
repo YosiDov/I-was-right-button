@@ -22,9 +22,12 @@ USE IT
   Tray icon (near clock)  -> click it to bring the button back,
                              right-click it for the same menu
 
-  To play a different video, drag a video file onto the button, or use
-  "Choose a different video..." in the menu. The same menu switches back to
-  the built-in one.
+  RECOMMENDED: use the original "I was right" clip from Nickelodeon's
+  official TikTok:
+    https://www.tiktok.com/@nickelodeon/video/7453511690265644334
+  Save the video to your computer, then drag the file onto the button (or
+  right-click the button > "Choose a different video..."). The same menu
+  switches back to the built-in one.
 
 REMOVE IT
   Installer:  Settings > Apps > Installed apps > I Was Right Button >

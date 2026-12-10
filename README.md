@@ -25,8 +25,7 @@
   <a href="#download"><b>Download</b></a> ·
   <a href="#how-to-use">How to use</a> ·
   <a href="#use-your-own-video">Use your own video</a> ·
-  <a href="#faq">FAQ</a> ·
-  <a href="#build-it-yourself">Build it yourself</a>
+  <a href="#faq">FAQ</a>
 </p>
 
 ---
@@ -54,6 +53,9 @@ Free, no account, no ads. Pick your computer:
 | **Linux** (plain folder) | [.tar.gz](https://github.com/YosiDov/I-was-right-button/releases/latest/download/I-Was-Right-Button-Linux.tar.gz) | Unpack and run. |
 
 All files are also on the [Releases page](https://github.com/YosiDov/I-was-right-button/releases).
+
+> **Tip:** for the full effect, add the original "I was right" clip after you
+> install. It takes ten seconds: see [Use your own video](#use-your-own-video).
 
 ### Installing on Windows
 
@@ -121,9 +123,19 @@ to whatever is underneath, so it never gets in your way.
 
 ## Use your own video
 
-The app comes with a short "I WAS RIGHT." jingle video. Have a favourite
-clip? **Drag the video file onto the button**, or right-click →
-**Choose a different video…**. MP4, WebM, MOV and M4V all work.
+The app comes with a short "I WAS RIGHT." jingle video. **For the full
+effect, I recommend the original "I was right" clip** from Nickelodeon's
+official TikTok:
+
+**▶ [The "I was right" clip on TikTok](https://www.tiktok.com/@nickelodeon/video/7453511690265644334)**
+
+1. Save the video to your computer (TikTok's **Share** menu has a
+   download/save option when it's available).
+2. **Drag the video file onto the button**, or right-click the button →
+   **Choose a different video…** and pick it.
+
+That's it: the button plays it from now on. Any other video works too: MP4,
+WebM, MOV and M4V.
 
 The phone turns to fit: tall phone for vertical videos, sideways phone for
 wide ones.
@@ -140,8 +152,7 @@ delete the original. To go back, right-click → **Use the built-in "I was right
 
 Yes and yes. It's open source under the MIT license, and every line of it is
 in this repository. It has no ads, no accounts and no tracking, and it never
-connects to the internet. If you'd rather not trust a download, you can
-[build it yourself](#build-it-yourself).
+connects to the internet.
 </details>
 
 <details>
@@ -188,7 +199,10 @@ Your desktop has compositing turned off. Turn it on in your window manager's
 settings (for example XFCE: Window Manager Tweaks → Compositor).
 </details>
 
-## Build it yourself
+## For developers
+
+<details>
+<summary><b>Run it from the source code, build the apps, project layout</b></summary>
 
 You need [Node.js](https://nodejs.org) 20 or newer.
 
@@ -217,8 +231,7 @@ node scripts/build.js win --clip ~/Videos/my-video.mp4
 Pushing a tag like `v1.0.1` makes GitHub Actions build all three platforms
 and attach the files to a release.
 
-<details>
-<summary><b>What's in the repository</b></summary>
+**What's in the repository**
 
 ```
 main.js            the desktop side: see-through window, tray, menu, settings
@@ -234,6 +247,7 @@ scripts/
   make-icons.js    makes the app icons
 docs/              the pictures in this README
 ```
+
 </details>
 
 ## Credits
@@ -245,8 +259,9 @@ docs/              the pictures in this README
 - The built-in video and jingle are original and MIT licensed like the rest
   of the project.
 
-This is a fan-made joke app. It isn't affiliated with or endorsed by any TV
-network, show or studio.
+This is a fan-made joke app. It isn't affiliated with or endorsed by
+Nickelodeon. The recommended clip belongs to its owners and isn't included in
+this app.
 
 ---
 
