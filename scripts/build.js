@@ -1,9 +1,10 @@
 // Builds the downloadable apps into dist/.
 //
-//   node scripts/build.js [win] [mac] [linux] [--clip path/to/video.mp4]
+//   node scripts/build.js [win] [mac] [linux] [--clip path/to/video.mp4] [--out folder]
 //
 // With no platform named, builds all three. --clip bundles a different video
-// as the built-in one (default: media/clip.mp4).
+// as the built-in one (default: media/clip.mp4). --out puts the files
+// somewhere other than dist/.
 //
 // Output (in dist/):
 //   I-Was-Right-Button-Setup.exe              Windows installer (needs makensis)
@@ -25,21 +26,22 @@ const root = path.join(__dirname, '..');
 const pkg = require(path.join(root, 'package.json'));
 const PRODUCT = pkg.productName;
 const APP_ID = 'com.iwasright.button';
-const dist = path.join(root, 'dist');
-const work = path.join(dist, 'work');
 
 /* --------------------------------------------------------------- args */
 const args = process.argv.slice(2);
 let clip = path.join(root, 'media', 'clip.mp4');
+let dist = path.join(root, 'dist');
 const wanted = new Set();
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--clip') clip = path.resolve(args[++i]);
+  else if (args[i] === '--out') dist = path.resolve(args[++i]);
   else if (['win', 'mac', 'linux'].includes(args[i])) wanted.add(args[i]);
   else if (args[i] === 'all') ['win', 'mac', 'linux'].forEach((p) => wanted.add(p));
   else throw new Error('unknown argument: ' + args[i]);
 }
 if (!wanted.size) ['win', 'mac', 'linux'].forEach((p) => wanted.add(p));
 if (!fs.existsSync(clip)) throw new Error('video not found: ' + clip);
+const work = path.join(dist, 'work');
 
 /* ------------------------------------------------------------ helpers */
 const has = (cmd) => spawnSync(process.platform === 'win32' ? 'where' : 'which', [cmd]).status === 0;
@@ -93,6 +95,12 @@ const clipStage = freshDir(path.join(work, 'clip'));
 const clipFile = path.join(clipStage, 'clip' + path.extname(clip).toLowerCase());
 fs.copyFileSync(clip, clipFile);
 
+// project files that don't belong in the app (paths as packager gives them: /scripts/...)
+const SKIP = [
+  /^\/dist($|\/)/, /^\/scripts($|\/)/, /^\/media($|\/)/, /^\/docs($|\/)/,
+  /^\/node_modules($|\/)/, /^\/\.git/, /^\/\.github($|\/)/, /\.(zip|gif|md)$/,
+];
+
 const common = {
   dir: root,
   name: PRODUCT,
@@ -102,10 +110,11 @@ const common = {
   asar: true,
   prune: true,
   extraResource: [clipFile], // -> resources/clip.mp4 next to the app
-  ignore: [
-    /^\/dist($|\/)/, /^\/scripts($|\/)/, /^\/media($|\/)/, /^\/docs($|\/)/,
-    /^\/node_modules($|\/)/, /^\/\.git/, /^\/\.github($|\/)/, /\.(zip|gif|md)$/,
-  ],
+  ignore: (p) => {
+    if (!p) return false;
+    const full = path.join(root, p);
+    return SKIP.some((r) => r.test(p)) || full === dist || full.startsWith(dist + path.sep);
+  },
 };
 
 /* ------------------------------------------------------------ windows */
