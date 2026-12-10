@@ -48,7 +48,7 @@ Section "Install"
   Sleep 400
 
   SetOutPath "$INSTDIR"
-  File /r "${SRCDIR}/*"
+  File /r "${SRCDIR}\*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
   CreateShortcut "$SMPROGRAMS\${APPNAME}.lnk" "$INSTDIR\${EXENAME}"
